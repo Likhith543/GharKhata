@@ -1,0 +1,12 @@
+services:
+  gharkhata:
+    build: .
+    container_name: gharkhata
+    ports:
+      - "8000:8000"
+    volumes:
+      - ghar_khata_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  ghar_khata_data:

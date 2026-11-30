@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GharKhata | Family money, made simple</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">₹</span><span>GharKhata</span></div>
+      <p class="side-label">YOUR HOUSEHOLD</p>
+      <div class="family-card"><div class="family-avatar">🏡</div><div><b>Pariki Family</b><small>Shared family wallet</small></div></div>
+      <nav><a class="active" href="#overview">▦ &nbsp; Overview</a><a href="#transactions">↗ &nbsp; Transactions</a><a href="#voice">🎙 &nbsp; Add by voice</a></nav>
+      <div class="sidebar-note"><span>💡</span><p><b>Small steps add up.</b><br>Track together, plan better.</p></div>
+      <div class="side-foot">A simple way to manage money together.</div>
+    </aside>
+
+    <main class="main" id="overview">
+      <header class="topbar"><div><p class="eyebrow">MONDAY, YOUR MONEY CHECK-IN</p><h1>Good morning, family <span>👋</span></h1><p class="muted">Every expense tells a story. Let's keep track together.</p></div><div class="profile"><span class="online-dot"></span> Demo family <div class="profile-avatar">P</div></div></header>
+
+      <section class="stats">
+        <article class="stat-card dark"><div class="stat-top"><span>Spent this month</span><span>↗</span></div><h2 id="spentTotal">₹0</h2><p id="monthLabel">This month</p><div class="progress-track"><div id="budgetProgress" class="progress-fill"></div></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Monthly budget</span><span class="stat-icon">◎</span></div><h2 id="budgetTotal">₹30,000</h2><p>Set a limit that works for you</p><button class="text-button" id="editBudget">Edit budget →</button></article>
+        <article class="stat-card"><div class="stat-top"><span>Left to spend</span><span class="stat-icon green">✓</span></div><h2 id="remainingTotal">₹30,000</h2><p id="remainingCaption">You're within your budget</p></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel voice-panel" id="voice">
+          <div class="panel-heading"><div><p class="eyebrow">THE EASIEST WAY TO TRACK</p><h2>Just say the expense.</h2></div><span class="pill">VOICE FIRST</span></div>
+          <p class="muted">Speak naturally in English, Hindi or Telugu. We'll prepare the entry for you.</p>
+          <div class="voice-center"><button id="micButton" class="mic-button" aria-label="Start voice recording"><span>🎙</span></button><div id="voiceStatus" class="voice-status">Tap the mic and start speaking</div></div>
+          <div class="transcript-box"><label for="transcript">WHAT WE HEARD</label><textarea id="transcript" rows="2" placeholder='Example: "I spent 500 rupees on petrol"'></textarea></div>
+          <div class="form-row"><label>Member<select id="member"><option>Likhith</option><option>Dad</option><option>Mom</option><option>Sister</option></select></label><label>Language<select id="language"><option value="en-IN">English</option><option value="te-IN">తెలుగు (Telugu)</option><option value="hi-IN">हिन्दी (Hindi)</option></select></label></div>
+          <div class="form-row"><label>Amount (₹)<input id="amount" type="number" min="1" placeholder="e.g. 500"></label><label>Category<select id="category"><option>Food</option><option>Transport</option><option>Groceries</option><option>Bills</option><option>Shopping</option><option>Health</option><option>Education</option><option>Other</option></select></label></div>
+          <label class="full-label">Description<input id="note" type="text" placeholder="e.g. Petrol for scooter"></label>
+          <button id="saveExpense" class="primary-button">Save family expense <span>→</span></button>
+          <p class="privacy-note">🔒 Your demo entries stay in this app's local database.</p>
+        </article>
+
+        <article class="panel insight-panel">
+          <div class="panel-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Where it goes</h2></div><span class="chart-mark">◔</span></div>
+          <p class="muted">This month's spending by category</p>
+          <div id="categoryChart" class="category-chart"><div class="empty-state">Add an expense to see your spending breakdown.</div></div>
+          <div class="legend" id="categoryLegend"></div>
+          <div class="insight-tip"><span>✨</span><p id="insightText">Your spending insights will appear here as you add expenses.</p></div>
+        </article>
+      </section>
+
+      <section class="bottom-grid" id="transactions">
+        <article class="panel transactions-panel"><div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Family transactions</h2></div><span class="pill subtle">LATEST 8</span></div><div id="transactionList" class="transaction-list"><div class="empty-state">No expenses yet. Add your first one above.</div></div></article>
+        <article class="panel members-panel"><div class="panel-heading"><div><p class="eyebrow">SHARED RESPONSIBILITY</p><h2>Who's spending</h2></div></div><div id="memberList" class="member-list"><div class="empty-state">Member totals will appear here.</div></div></article>
+      </section>
+      <footer>Made for Indian families, one conversation at a time. <span>GharKhata · Prototype</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
